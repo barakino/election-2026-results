@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>תחרות חיזוי הבחירות 2026</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;700;900&display=swap">
+<style>
+/* Layout: HUJI language — white page, near-black ink, one crimson; each section opens with its key number
+   as an oversized outlined "ghost" numeral (the BA / MA / PhD motif of huji.ac.il). Single column, 1080px. */
+:root {
+  --bg: #ffffff; --ink: #1d2129; --muted: #5d616c; --rule: #e2e3e7; --soft: #f3f3f5;
+  --crimson: #cb062c; --ghost: #d5d6db;
+  --coal: #2a78d6; --opp: #eb6834; --arab: #1baf7a; --unal: #9b9ca3;
+  --under: #4a6fa5; --over: #cb062c;
+  --font: "Rubik", "Arial Hebrew", "Arial", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121419; --ink: #ececef; --muted: #a4a8b2; --rule: #2b2e36; --soft: #1a1d24;
+  --crimson: #ff5470; --ghost: #33363f;
+  --coal: #3987e5; --opp: #d95926; --arab: #199e70; --unal: #74757c;
+  --under: #6f95cf; --over: #ff5470; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #121419; --ink: #ececef; --muted: #a4a8b2; --rule: #2b2e36; --soft: #1a1d24;
+  --crimson: #ff5470; --ghost: #33363f;
+  --coal: #3987e5; --opp: #d95926; --arab: #199e70; --unal: #74757c;
+  --under: #6f95cf; --over: #ff5470; color-scheme: dark; }
+
+* { box-sizing: border-box; }
+html { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { text-wrap: balance; margin: 0; }
+.num { font-variant-numeric: tabular-nums; }
+a { color: inherit; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--crimson); outline-offset: 2px; }
+
+/* top bar */
+.topbar { border-bottom: 1px solid var(--rule); }
+.topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; flex-wrap: wrap; }
+.brand { display: flex; flex-direction: column; line-height: 1.25; }
+.brand b { font-weight: 700; font-size: 15px; }
+.brand span { font-size: 13px; color: var(--muted); }
+.nav { display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; font-weight: 500; }
+.nav a { text-decoration: none; padding-block: 4px; border-bottom: 2px solid transparent; }
+.nav a:hover { border-color: var(--crimson); }
+
+/* hero */
+.hero .wrap { position: relative; padding-block: 56px 40px; overflow: hidden; }
+.eyebrow { font-size: 13px; font-weight: 500; letter-spacing: .04em; color: var(--crimson); }
+.hero h1 { font-size: clamp(34px, 6vw, 64px); font-weight: 900; line-height: 1.05; margin-top: 10px; max-width: 13ch; }
+.hero p.lede { font-size: 18px; color: var(--muted); max-width: 52ch; margin: 18px 0 0; }
+.ghost { font-weight: 900; line-height: .8; color: transparent; -webkit-text-stroke: 2px var(--ghost); user-select: none; pointer-events: none; }
+.hero .ghost { position: absolute; inset-inline-end: -10px; top: 18px; font-size: clamp(140px, 26vw, 300px); }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0; margin-top: 40px; border-top: 1px solid var(--ink); }
+.fact { padding: 16px 0 4px; padding-inline-end: 16px; }
+.fact b { display: block; font-size: 40px; font-weight: 700; line-height: 1.1; }
+.fact span { font-size: 14px; color: var(--muted); }
+
+/* sections */
+section { border-top: 1px solid var(--rule); }
+section > .wrap { padding-block: 48px; }
+.sec-head { display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: end; margin-bottom: 24px; }
+.sec-head .ghost { font-size: clamp(72px, 12vw, 128px); }
+.sec-head h2 { font-size: clamp(24px, 3.4vw, 34px); font-weight: 700; }
+.sec-head p { margin: 6px 0 0; color: var(--muted); max-width: 62ch; }
+.tag { display: inline-block; font-size: 12px; font-weight: 500; border: 1px solid var(--crimson); color: var(--crimson); border-radius: 2px; padding: 1px 6px; margin-inline-start: 8px; vertical-align: middle; }
+.note { font-size: 13px; color: var(--muted); max-width: 70ch; }
+.chart { width: 100%; overflow-x: auto; }
+.chart svg { display: block; width: 100%; height: auto; min-width: 560px; }
+.chart svg text { fill: var(--muted); font-family: var(--font); font-size: 12px; }
+.chart svg .lbl-ink { fill: var(--ink); }
+.chart svg .grid { stroke: var(--rule); }
+
+/* hemicycle + legend */
+.result-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 32px; align-items: center; }
+.result-grid .chart svg { min-width: 0; }
+.legend { display: grid; gap: 18px; }
+.legend h3 { font-size: 14px; font-weight: 700; display: flex; justify-content: space-between; border-bottom: 1px solid var(--ink); padding-bottom: 4px; }
+.legend ul { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 2px; }
+.legend li { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.legend li .sw { width: 12px; height: 12px; border-radius: 2px; flex: none; }
+.legend li .s { margin-inline-start: auto; font-weight: 500; }
+
+/* podiums */
+.tracks { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; }
+.tracks h3 { font-size: 18px; font-weight: 700; margin-bottom: 10px; }
+.tracks h3 small { font-weight: 400; color: var(--muted); font-size: 14px; }
+.podium { list-style: none; margin: 0; padding: 0; }
+.podium li { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding-block: 12px; border-bottom: 1px solid var(--rule); }
+.podium .place { font-size: 48px; font-weight: 900; line-height: 1; color: transparent; -webkit-text-stroke: 1.5px var(--ghost); text-align: center; }
+.podium li:first-child .place { -webkit-text-stroke-color: var(--crimson); }
+.podium .who { font-size: 18px; font-weight: 500; min-width: 0; overflow-wrap: anywhere; }
+.podium .who small { display: block; font-size: 13px; color: var(--muted); font-weight: 400; }
+.podium .sc { text-align: start; }
+.podium .sc b { display: block; font-size: 26px; font-weight: 700; line-height: 1; }
+.podium .sc span { font-size: 12px; color: var(--muted); }
+
+/* exit-poll table */
+.cmp { width: 100%; border-collapse: collapse; font-size: 15px; }
+.cmp th { text-align: start; font-weight: 500; color: var(--muted); font-size: 13px; border-bottom: 1px solid var(--ink); padding: 6px 8px; }
+.cmp td { border-bottom: 1px solid var(--rule); padding: 8px; vertical-align: middle; }
+.cmp tr.student td { font-weight: 700; }
+.cmp tr.student td:first-child { color: var(--crimson); }
+.barcell { min-width: 150px; }
+.bar { display: flex; align-items: center; gap: 8px; }
+.bar i { display: block; height: 10px; border-radius: 0 2px 2px 0; background: var(--muted); }
+.cmp tr.student .bar i { background: var(--crimson); }
+.table-wrap { overflow-x: auto; }
+
+.takeaways { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; margin-top: 28px; }
+.takeaways div { border-top: 3px solid var(--ink); padding-top: 10px; }
+.takeaways b { display: block; font-size: 17px; margin-bottom: 4px; }
+.takeaways p { margin: 0; color: var(--muted); font-size: 15px; }
+
+footer { border-top: 1px solid var(--ink); }
+footer .wrap { padding-block: 32px 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; font-size: 13px; color: var(--muted); }
+footer h4 { margin: 0 0 6px; color: var(--ink); font-size: 14px; }
+footer ul { margin: 0; padding-inline-start: 16px; }
+
+#tip { position: fixed; z-index: 20; pointer-events: none; background: var(--ink); color: var(--bg); font-size: 13px; line-height: 1.4; padding: 6px 9px; border-radius: 3px; max-width: 260px; opacity: 0; transition: opacity .1s; }
+@media (max-width: 760px) { .result-grid { grid-template-columns: 1fr; } .hero .ghost { opacity: .6; }
+  .sec-head { grid-template-columns: 1fr; gap: 4px; } .sec-head .ghost { font-size: 64px !important; } }
+@media (prefers-reduced-motion: reduce) { #tip { transition: none; } }
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+  <div class="brand"><b>האוניברסיטה העברית בירושלים</b><span>המחלקה לסטטיסטיקה ומדע הנתונים</span></div>
+  <nav class="nav" aria-label="ניווט בעמוד">
+    <a href="#result">התוצאה</a><a href="#winners">הזוכים</a><a href="#all">כל הניחושים</a>
+    <a href="#exit">מול המדגמים</a><a href="#blocs">דירוג גושים</a><a href="#misses">איפה טעינו</a>
+  </nav>
+</div></div>
+
+<header class="hero"><div class="wrap">
+  <div class="ghost" aria-hidden="true">26</div>
+  <div class="eyebrow">תחרות חיזוי · הבחירות לכנסת ה-26 · 27 באוקטובר 2026</div>
+  <h1>מי חזה את הכנסת?</h1>
+  <p class="lede">סטודנטים, סגל ובוגרי המחלקה ניחשו את מספר המנדטים של כל רשימה ואת אחוז ההצבעה. השווינו כל ניחוש לתוצאות הסופיות של ועדת הבחירות המרכזית.</p>
+  <div class="facts" id="facts"></div>
+</div></header>
+
+<section id="result"><div class="wrap">
+  <div class="sec-head"><div class="ghost" aria-hidden="true">120</div>
+    <div><h2>התוצאה הרשמית</h2><p>תוצאות סופיות, ועדת הבחירות המרכזית. 11 רשימות עברו את אחוז החסימה; אף גוש לא הגיע ל-61.</p></div></div>
+  <div class="result-grid">
+    <div class="chart" id="hemi"></div>
+    <div class="legend" id="legend"></div>
+  </div>
+</div></section>
+
+<section id="winners"><div class="wrap">
+  <div class="sec-head"><div class="ghost num" aria-hidden="true" id="g-best"></div>
+    <div><h2>הזוכים</h2><p>הציון: סכום ההפרשים המוחלטים במנדטים בין הניחוש לתוצאה, על פני 15 השורות בטופס. נמוך יותר עדיף. שוויון מוכרע לפי הדיוק באחוז ההצבעה.</p></div></div>
+  <div class="tracks" id="podiums"></div>
+</div></section>
+
+<section id="all"><div class="wrap">
+  <div class="sec-head"><div class="ghost num" aria-hidden="true" id="g-n"></div>
+    <div><h2>כל הניחושים</h2><p>כל נקודה היא הגשה אחת. הקווים האפורים: סקרי המדגם שפורסמו ב-22:00, באותו כלל ניקוד. מעבר עכבר מציג פרטים.</p></div></div>
+  <div class="chart" id="strip"></div>
+  <p class="note" id="strip-note"></p>
+</div></section>
+
+<section id="exit"><div class="wrap">
+  <div class="sec-head"><div class="ghost num" aria-hidden="true" id="g-exit"></div>
+    <div><h2>מול סקרי המדגם של 22:00 <span class="tag">להשוואה בלבד</span></h2>
+    <p>סקרי מדגם שואלים מצביעים שיצאו זה עתה מהקלפי, ולכן אינם השוואה הוגנת לתחזית שהוגשה ערב קודם. הם לא משפיעים על התחרות.</p></div></div>
+  <div class="table-wrap"><table class="cmp" id="cmp"></table></div>
+</div></section>
+
+<section id="blocs"><div class="wrap">
+  <div class="sec-head"><div class="ghost num" aria-hidden="true">53</div>
+    <div><h2>דירוג שני: הגושים <span class="tag">נוסף לאחר התחרות</span></h2>
+    <p>מה שקובע מי ירכיב ממשלה הוא גודל הגושים. ציון הגושים: סכום ההפרשים בין הניחוש לתוצאה בגוש נתניהו (53), גוש האופוזיציה (48), הרשימות הערביות (19) ורשימות לא משויכות (0). זה לא היה אחד מכללי התחרות שהוכרזו.</p></div></div>
+  <div class="tracks" id="bloc-podiums"></div>
+  <div class="chart" id="blocstrip" style="margin-top:32px"></div>
+  <div class="takeaways" id="bloc-take"></div>
+</div></section>
+
+<section id="misses"><div class="wrap">
+  <div class="sec-head"><div class="ghost num" aria-hidden="true" id="g-likud"></div>
+    <div><h2>איפה טעינו</h2><p>ממוצע הניחושים פחות התוצאה, לכל רשימה. מתחת לאפס: הערכת חסר. מעל לאפס: הערכת יתר.</p></div></div>
+  <div class="chart" id="bias"></div>
+  <div class="takeaways" id="miss-take"></div>
+</div></section>
+
+<footer><div class="wrap">
+  <div><h4>צוות התחרות</h4>ד"ר ברק סובר ופרופ' יובל בנימיני<br>המחלקה לסטטיסטיקה ומדע הנתונים</div>
+  <div><h4>החלטות ניקוד</h4><ul>
+    <li>שורת חד"ש–תע"ל בטופס נוקדה מול הרשימה המשותפת (11).</li>
+    <li>ניחושים שאינם מסתכמים ב-120 נוקדו כפי שהוגשו.</li>
+    <li>בדירוג הגושים: עמך ישראל — גוש נתניהו; כחול לבן — אופוזיציה; המילואימניקים ואחרות — לא משויכות.</li>
+    <li>שמות מופיעים לזוכים בלבד; שאר ההגשות מוצגות במספר הגשה.</li></ul></div>
+  <div><h4>מקורות</h4><ul>
+    <li><a href="https://votes26.bechirot.gov.il/nationalresults">ועדת הבחירות המרכזית — תוצאות סופיות</a></li>
+    <li>סקרי מדגם 22:00: ישראל היום, Times of Israel, ערוץ 7 (Israel National News)</li></ul></div>
+</div></footer>
+<div id="tip" role="tooltip"></div>
+
+<script>
+const D = {"official": [{"key": "Likud", "he": "הליכוד", "seats": 27, "bloc": "coalition"}, {"key": "Yashar", "he": "ישר!", "seats": 21, "bloc": "opposition"}, {"key": "Together", "he": "ביחד", "seats": 12, "bloc": "opposition"}, {"key": "Democrats", "he": "הדמוקרטים", "seats": 8, "bloc": "opposition"}, {"key": "Yisrael Beiteinu", "he": "ישראל ביתנו", "seats": 7, "bloc": "opposition"}, {"key": "Shas", "he": "ש\"ס", "seats": 6, "bloc": "coalition"}, {"key": "UTJ", "he": "יהדות התורה", "seats": 7, "bloc": "coalition"}, {"key": "Otzma Yehudit", "he": "עוצמה יהודית", "seats": 7, "bloc": "coalition"}, {"key": "Religious Zionism", "he": "הציונות הדתית", "seats": 6, "bloc": "coalition"}, {"key": "Ra'am", "he": "רע\"ם", "seats": 8, "bloc": "arab"}, {"key": "Hadash-Ta'al -> Joint List", "he": "הרשימה המשותפת", "seats": 11, "bloc": "arab"}, {"key": "Blue and White", "he": "כחול לבן", "seats": 0, "bloc": "opposition"}, {"key": "Amcha Yisrael", "he": "עמך ישראל", "seats": 0, "bloc": "coalition"}, {"key": "Reservists", "he": "המילואימניקים", "seats": 0, "bloc": "unaligned"}, {"key": "Other lists", "he": "רשימות אחרות", "seats": 0, "bloc": "unaligned"}], "turnout": 77.98, "blocsOfficial": {"coalition": 53, "opposition": 48, "arab": 19, "unaligned": 0}, "blocMedian": {"coalition": 53.0, "opposition": 53.0, "arab": 14.0, "unaligned": 0.0}, "entries": [{"id": "P26", "track": "systematic", "score": 14.0, "rank": 1, "turnout": 75.0, "seatSum": 120.0, "blocScore": 10.0, "blocRank": 3, "coal": 57.0, "opp": 49.0, "arab": 14.0, "unal": 0.0, "name": "Guy Scheuerman"}, {"id": "P27", "track": "systematic", "score": 14.0, "rank": 2, "turnout": 71.16, "seatSum": 120.0, "blocScore": 6.0, "blocRank": 1, "coal": 53.0, "opp": 51.0, "arab": 16.0, "unal": 0.0, "name": "דיבון רוזן, קלוד"}, {"id": "P21", "track": "systematic", "score": 15.0, "rank": 3, "turnout": 60.0, "seatSum": 121.0, "blocScore": 9.0, "blocRank": 2, "coal": 55.0, "opp": 51.0, "arab": 15.0, "unal": 0.0, "name": "זמרת סרי"}, {"id": "P29", "track": "systematic", "score": 18.0, "rank": 4, "turnout": 78.0, "seatSum": 120.0, "blocScore": 10.0, "blocRank": 4, "coal": 52.0, "opp": 53.0, "arab": 15.0, "unal": 0.0, "name": null}, {"id": "P28", "track": "systematic", "score": 18.0, "rank": 5, "turnout": 72.0, "seatSum": 120.0, "blocScore": 10.0, "blocRank": 5, "coal": 54.0, "opp": 52.0, "arab": 14.0, "unal": 0.0, "name": null}, {"id": "P10", "track": "systematic", "score": 18.0, "rank": 6, "turnout": 71.23, "seatSum": 120.0, "blocScore": 10.0, "blocRank": 6, "coal": 53.0, "opp": 53.0, "arab": 14.0, "unal": 0.0, "name": null}, {"id": "P12", "track": "systematic", "score": 20.0, "rank": 7, "turnout": 74.0, "seatSum": 120.0, "blocScore": 12.0, "blocRank": 7, "coal": 51.0, "opp": 54.0, "arab": 15.0, "unal": 0.0, "name": null}, {"id": "P23", "track": "systematic", "score": 20.0, "rank": 8, "turnout": 69.86, "seatSum": 120.0, "blocScore": 12.0, "blocRank": 8, "coal": 52.0, "opp": 51.0, "arab": 14.0, "unal": 3.0, "name": null}, {"id": "P09", "track": "systematic", "score": 22.0, "rank": 9, "turnout": 70.6, "seatSum": 120.0, "blocScore": 12.0, "blocRank": 9, "coal": 53.0, "opp": 54.0, "arab": 13.0, "unal": 0.0, "name": null}, {"id": "P25", "track": "community", "score": 16.0, "rank": 1, "turnout": 73.0, "seatSum": 120.0, "blocScore": 8.0, "blocRank": 1, "coal": 56.0, "opp": 49.0, "arab": 15.0, "unal": 0.0, "name": "Zevi Saperstein"}, {"id": "P22", "track": "community", "score": 20.0, "rank": 2, "turnout": 73.1, "seatSum": 120.0, "blocScore": 10.0, "blocRank": 2, "coal": 53.0, "opp": 53.0, "arab": 14.0, "unal": 0.0, "name": "Yahav Emanuel"}, {"id": "P34", "track": "community", "score": 20.0, "rank": 3, "turnout": 73.0, "seatSum": 120.0, "blocScore": 10.0, "blocRank": 3, "coal": 53.0, "opp": 53.0, "arab": 14.0, "unal": 0.0, "name": "אליה גלעד ירוביץ"}, {"id": "P05", "track": "community", "score": 22.0, "rank": 4, "turnout": 77.0, "seatSum": 122.0, "blocScore": 16.0, "blocRank": 11, "coal": 54.0, "opp": 56.0, "arab": 12.0, "unal": 0.0, "name": null}, {"id": "P03", "track": "community", "score": 22.0, "rank": 5, "turnout": 82.0, "seatSum": 124.0, "blocScore": 14.0, "blocRank": 9, "coal": 50.0, "opp": 53.0, "arab": 17.0, "unal": 4.0, "name": null}, {"id": "P17", "track": "community", "score": 22.0, "rank": 6, "turnout": 72.67, "seatSum": 120.0, "blocScore": 10.0, "blocRank": 4, "coal": 53.0, "opp": 53.0, "arab": 14.0, "unal": 0.0, "name": null}, {"id": "P07", "track": "community", "score": 22.0, "rank": 7, "turnout": 68.0, "seatSum": 120.0, "blocScore": 10.0, "blocRank": 5, "coal": 57.0, "opp": 49.0, "arab": 14.0, "unal": 0.0, "name": null}, {"id": "P06", "track": "community", "score": 24.0, "rank": 8, "turnout": 74.0, "seatSum": 120.0, "blocScore": 18.0, "blocRank": 13, "coal": 50.0, "opp": 57.0, "arab": 13.0, "unal": 0.0, "name": null}, {"id": "P24", "track": "community", "score": 24.0, "rank": 8, "turnout": 74.0, "seatSum": 120.0, "blocScore": 12.0, "blocRank": 8, "coal": 51.0, "opp": 54.0, "arab": 15.0, "unal": 0.0, "name": null}, {"id": "P33", "track": "community", "score": 24.0, "rank": 8, "turnout": 74.0, "seatSum": 120.0, "blocScore": 16.0, "blocRank": 12, "coal": 49.0, "opp": 56.0, "arab": 15.0, "unal": 0.0, "name": null}, {"id": "P30", "track": "community", "score": 24.0, "rank": 11, "turnout": 72.5, "seatSum": 120.0, "blocScore": 10.0, "blocRank": 6, "coal": 53.0, "opp": 49.0, "arab": 14.0, "unal": 4.0, "name": null}, {"id": "P31", "track": "community", "score": 25.0, "rank": 12, "turnout": 73.0, "seatSum": 121.0, "blocScore": 19.0, "blocRank": 16, "coal": 49.0, "opp": 54.0, "arab": 14.0, "unal": 4.0, "name": null}, {"id": "P13", "track": "community", "score": 26.0, "rank": 13, "turnout": 74.8, "seatSum": 120.0, "blocScore": 20.0, "blocRank": 17, "coal": 48.0, "opp": 54.0, "arab": 14.0, "unal": 4.0, "name": null}, {"id": "P18", "track": "community", "score": 26.0, "rank": 14, "turnout": 83.0, "seatSum": 120.0, "blocScore": 20.0, "blocRank": 18, "coal": 50.0, "opp": 58.0, "arab": 12.0, "unal": 0.0, "name": null}, {"id": "P02", "track": "community", "score": 26.0, "rank": 15, "turnout": 40.0, "seatSum": 120.0, "blocScore": 14.0, "blocRank": 10, "coal": 52.0, "opp": 51.0, "arab": 13.0, "unal": 4.0, "name": null}, {"id": "P11", "track": "community", "score": 28.0, "rank": 16, "turnout": 78.7, "seatSum": 132.0, "blocScore": 26.0, "blocRank": 22, "coal": 56.0, "opp": 60.0, "arab": 12.0, "unal": 4.0, "name": null}, {"id": "P16", "track": "community", "score": 30.0, "rank": 17, "turnout": 78.33, "seatSum": 120.0, "blocScore": 18.0, "blocRank": 14, "coal": 51.0, "opp": 57.0, "arab": 12.0, "unal": 0.0, "name": null}, {"id": "P32", "track": "community", "score": 30.0, "rank": 18, "turnout": 72.0, "seatSum": 120.0, "blocScore": 10.0, "blocRank": 7, "coal": 53.0, "opp": 53.0, "arab": 14.0, "unal": 0.0, "name": null}, {"id": "P20", "track": "community", "score": 30.0, "rank": 19, "turnout": 69.0, "seatSum": 120.0, "blocScore": 18.0, "blocRank": 15, "coal": 50.0, "opp": 53.0, "arab": 13.0, "unal": 4.0, "name": null}, {"id": "P04", "track": "community", "score": 32.0, "rank": 20, "turnout": 69.0, "seatSum": 120.0, "blocScore": 24.0, "blocRank": 21, "coal": 50.0, "opp": 56.0, "arab": 10.0, "unal": 4.0, "name": null}, {"id": "P19", "track": "community", "score": 33.0, "rank": 21, "turnout": 75.0, "seatSum": 129.0, "blocScore": 23.0, "blocRank": 20, "coal": 56.0, "opp": 56.0, "arab": 12.0, "unal": 5.0, "name": null}, {"id": "P14", "track": "community", "score": 34.5, "rank": 22, "turnout": 73.5, "seatSum": 122.5, "blocScore": 20.5, "blocRank": 19, "coal": 56.0, "opp": 54.0, "arab": 10.0, "unal": 2.5, "name": null}, {"id": "P08", "track": "community", "score": 36.0, "rank": 23, "turnout": 65.0, "seatSum": 120.0, "blocScore": 28.0, "blocRank": 23, "coal": 67.0, "opp": 40.0, "arab": 13.0, "unal": 0.0, "name": null}, {"id": "P01", "track": "community", "score": 40.0, "rank": 24, "turnout": 73.0, "seatSum": 120.0, "blocScore": 29.0, "blocRank": 24, "coal": 49.5, "opp": 53.5, "arab": 8.0, "unal": 9.0, "name": null}, {"id": "P15", "track": "community", "score": 101.5, "rank": 25, "turnout": 87.0, "seatSum": 193.5, "blocScore": 86.5, "blocRank": 25, "coal": 51.5, "opp": 55.0, "arab": 14.0, "unal": 73.0, "name": null}], "exits": [{"name": "כאן 11", "score": 10.0, "blocScore": 10.0, "coal": 50.0, "opp": 53.0, "arab": 17.0, "beaten": 0, "beatenBlocs": 3}, {"name": "חדשות 12", "score": 12.0, "blocScore": 8.0, "coal": 50.0, "opp": 52.0, "arab": 18.0, "beaten": 0, "beatenBlocs": 1}, {"name": "חדשות 13", "score": 10.0, "blocScore": 10.0, "coal": 50.0, "opp": 53.0, "arab": 17.0, "beaten": 0, "beatenBlocs": 3}, {"name": "עכשיו 14", "score": 16.0, "blocScore": 14.0, "coal": 60.0, "opp": 43.0, "arab": 17.0, "beaten": 3, "beatenBlocs": 17}, {"name": "i24NEWS", "score": 12.0, "blocScore": 6.0, "coal": 55.0, "opp": 49.0, "arab": 16.0, "beaten": 0, "beatenBlocs": 0}], "perParty": [{"he": "הליכוד", "official": 27.0, "mean": 22.26, "bias": -4.74, "exact": 0.0}, {"he": "ישר!", "official": 21.0, "mean": 22.44, "bias": 1.44, "exact": 0.03}, {"he": "ביחד", "official": 12.0, "mean": 13.62, "bias": 1.62, "exact": 0.06}, {"he": "הדמוקרטים", "official": 8.0, "mean": 9.15, "bias": 1.15, "exact": 0.21}, {"he": "ישראל ביתנו", "official": 7.0, "mean": 7.76, "bias": 0.76, "exact": 0.29}, {"he": "ש\"ס", "official": 6.0, "mean": 8.09, "bias": 2.09, "exact": 0.03}, {"he": "יהדות התורה", "official": 7.0, "mean": 7.35, "bias": 0.35, "exact": 0.47}, {"he": "עוצמה יהודית", "official": 7.0, "mean": 8.03, "bias": 1.03, "exact": 0.06}, {"he": "הציונות הדתית", "official": 6.0, "mean": 6.5, "bias": 0.5, "exact": 0.29}, {"he": "רע\"ם", "official": 8.0, "mean": 5.15, "bias": -2.85, "exact": 0.0}, {"he": "הרשימה המשותפת", "official": 11.0, "mean": 8.32, "bias": -2.68, "exact": 0.03}, {"he": "כחול לבן", "official": 0.0, "mean": 0.1, "bias": 0.1, "exact": 0.97}, {"he": "עמך ישראל", "official": 0.0, "mean": 0.65, "bias": 0.65, "exact": 0.82}, {"he": "המילואימניקים", "official": 0.0, "mean": 3.15, "bias": 3.15, "exact": 0.68}, {"he": "רשימות אחרות", "official": 0.0, "mean": 0.51, "bias": 0.51, "exact": 0.88}], "crowd": {"all_mean": 23.62, "all_median": 19.0, "community_mean": 25.76, "community_median": 20.0, "systematic_mean": 17.67, "systematic_median": 18.0}, "trackHe": {"systematic": "שיטתי", "community": "קהילתי"}, "nEntries": 34, "nTrack": {"community": 25, "systematic": 9}, "medianScore": 24.0, "medianTurnout": 73.0, "medianByTrack": {"community": 26.0, "systematic": 18.0}};
+const NS = "http://www.w3.org/2000/svg";
+const LTR = x => "\u2066" + x + "\u2069", RTL = x => "\u2067" + x + "\u2069";  // bidi isolates
+const fmt = v => Number.isInteger(v) ? String(v) : String(Math.round(v * 10) / 10);
+const BLOC_HE = { coalition: "גוש נתניהו", opposition: "גוש האופוזיציה", arab: "הרשימות הערביות", unaligned: "לא משויכות" };
+const BLOC_VAR = { coalition: "--coal", opposition: "--opp", arab: "--arab", unaligned: "--unal" };
+const el = (tag, attrs = {}, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const svgBox = (host, w, h) => { const s = el("svg", { viewBox: `0 0 ${w} ${h}`, direction: "ltr", role: "img" }); host.appendChild(s); return s; };
+
+// tooltip
+const tip = document.getElementById("tip");
+function hover(node, html) {
+  node.style.cursor = "default";
+  node.addEventListener("pointerenter", () => { tip.innerHTML = html; tip.style.opacity = 1; });
+  node.addEventListener("pointermove", ev => {
+    const x = Math.min(ev.clientX + 14, innerWidth - tip.offsetWidth - 8), y = Math.min(ev.clientY + 14, innerHeight - tip.offsetHeight - 8);
+    tip.style.left = x + "px"; tip.style.top = y + "px"; });
+  node.addEventListener("pointerleave", () => { tip.style.opacity = 0; });
+}
+
+// facts
+const best = Math.min(...D.entries.map(e => e.score));
+document.getElementById("facts").innerHTML = [
+  [D.nEntries, `הגשות — ${D.nTrack.community} במסלול הקהילתי, ${D.nTrack.systematic} בשיטתי`],
+  [fmt(best), "הציון הטוב ביותר (מנדטים שגויים בסך הכול)"],
+  [fmt(D.medianScore), "הציון החציוני"],
+  [D.turnout.toFixed(2) + "%", `אחוז ההצבעה בפועל (חציון הניחושים ${fmt(D.medianTurnout)}%)`],
+].map(([b, s]) => `<div class="fact"><b class="num">${b}</b><span>${s}</span></div>`).join("");
+document.getElementById("g-best").textContent = fmt(best);
+document.getElementById("g-n").textContent = D.nEntries;
+document.getElementById("g-exit").textContent = "22:00";
+document.getElementById("g-exit").style.fontSize = "clamp(56px, 9vw, 96px)";
+
+// party shades within each bloc
+const seated = D.official.filter(p => p.seats > 0);
+const order = ["coalition", "opposition", "arab"];
+const shade = {};
+order.forEach(b => { const ps = seated.filter(p => p.bloc === b).sort((a, c) => c.seats - a.seats);
+  ps.forEach((p, i) => shade[p.key] = `color-mix(in oklab, var(${BLOC_VAR[b]}) ${100 - i * Math.round(55 / Math.max(1, ps.length - 1))}%, var(--bg))`); });
+
+// hemicycle: seats ordered coalition (right) → opposition → arab (left)
+(function () {
+  const W = 520, H = 290, cx = W / 2, cy = 270, R1 = 250, R0 = 110, rows = 8;
+  const radii = [...Array(rows)].map((_, i) => R0 + (R1 - R0) * i / (rows - 1));
+  const tot = radii.reduce((a, b) => a + b, 0);
+  let counts = radii.map(r => Math.round(120 * r / tot)); counts[rows - 1] += 120 - counts.reduce((a, b) => a + b, 0);
+  const pos = [];
+  radii.forEach((r, i) => { for (let k = 0; k < counts[i]; k++) { const a = Math.PI * k / (counts[i] - 1); pos.push({ a, r }); } });
+  pos.sort((p, q) => p.a - q.a || q.r - p.r);   // angle 0 = right side
+  const seq = []; order.forEach(b => seated.filter(p => p.bloc === b).sort((a, c) => c.seats - a.seats).forEach(p => { for (let i = 0; i < p.seats; i++) seq.push(p); }));
+  const s = svgBox(document.getElementById("hemi"), W, H);
+  s.setAttribute("aria-label", "חלוקת 120 המנדטים לפי רשימה");
+  pos.forEach((p, i) => { const party = seq[i];
+    const c = el("circle", { cx: cx + p.r * Math.cos(p.a), cy: cy - p.r * Math.sin(p.a), r: 8.2 }, s);
+    c.style.fill = shade[party.key]; c.style.stroke = "var(--bg)"; c.setAttribute("stroke-width", 1.5);
+    hover(c, `<b>${party.he}</b> · ${party.seats} מנדטים<br>${BLOC_HE[party.bloc]}`); });
+  const t = el("text", { x: cx, y: cy - 34, "text-anchor": "middle", class: "lbl-ink" }, s);
+  t.style.fontSize = "40px"; t.style.fontWeight = 700; t.textContent = "120";
+  const t2 = el("text", { x: cx, y: cy - 10, "text-anchor": "middle" }, s); t2.textContent = "61 לרוב";
+  const lg = document.getElementById("legend");
+  order.forEach(b => { const ps = seated.filter(p => p.bloc === b).sort((a, c) => c.seats - a.seats);
+    lg.insertAdjacentHTML("beforeend", `<div><h3><span>${BLOC_HE[b]}</span><span class="num">${D.blocsOfficial[b]}</span></h3><ul>${
+      ps.map(p => `<li><span class="sw" style="background:${shade[p.key]}"></span>${p.he}<span class="s num">${p.seats}</span></li>`).join("")}</ul></div>`); });
+})();
+
+// podiums
+function podium(list, key, scoreKey, label, extra) {
+  return `<ol class="podium">${list.map(e => `<li><span class="place num">${e[key]}</span>
+    <span class="who">${e.name}<small>${extra(e)}</small></span>
+    <span class="sc"><b class="num">${fmt(e[scoreKey])}</b><span>${label}</span></span></li>`).join("")}</ol>`;
+}
+const top3 = (t, key) => D.entries.filter(e => e.track === t && e[key] <= 3).sort((a, b) => a[key] - b[key]);
+document.getElementById("podiums").innerHTML = ["systematic", "community"].map(t =>
+  `<div><h3>מסלול ${D.trackHe[t]} <small>· ${D.nTrack[t]} הגשות</small></h3>${podium(top3(t, "rank"), "rank", "score", "ציון",
+    e => `ניחוש אחוז הצבעה ${fmt(e.turnout)}%${e.seatSum !== 120 ? ` · סכום הניחוש ${fmt(e.seatSum)} מנדטים` : ""}`)}</div>`).join("");
+document.getElementById("bloc-podiums").innerHTML = ["systematic", "community"].map(t =>
+  `<div><h3>מסלול ${D.trackHe[t]} <small>· לפי גושים</small></h3>${podium(top3(t, "blocRank"), "blocRank", "blocScore", "ציון גושים",
+    e => `ניחש ${fmt(e.coal)} / ${fmt(e.opp)} / ${fmt(e.arab)} · במקום ${e.rank} בדירוג הרשמי`)}</div>`).join("");
+
+// strip chart of all scores
+(function () {
+  const W = 960, H = 250, L = 90, Rr = 24, x0 = 0, x1 = 105;
+  const X = v => L + (W - L - Rr) * (v - x0) / (x1 - x0);
+  const s = svgBox(document.getElementById("strip"), W, H);
+  for (let v = 0; v <= 100; v += 20) { el("line", { x1: X(v), x2: X(v), y1: 70, y2: H - 30, class: "grid" }, s);
+    const t = el("text", { x: X(v), y: H - 10, "text-anchor": "middle" }, s); t.textContent = v; }
+  const exitsByScore = {}; D.exits.forEach(e => (exitsByScore[e.score] ||= []).push(e.name));
+  Object.entries(exitsByScore).sort((a, b) => a[0] - b[0]).forEach(([sc, ns], i) => {
+    el("line", { x1: X(+sc), x2: X(+sc), y1: 18 + i * 16, y2: H - 30, stroke: "var(--muted)", "stroke-width": 1, "stroke-dasharray": "2 3" }, s);
+    const t = el("text", { x: X(+sc) + 4, y: 22 + i * 16 }, s); t.textContent = RTL(`${ns.join(" · ")}: ${LTR(sc)}`); t.style.fontSize = "11px"; });
+  const rows = { systematic: 115, community: 185 };
+  for (const [t, y] of Object.entries(rows)) {
+    const lab = el("text", { x: L - 14, y: y + 4, "text-anchor": "end", class: "lbl-ink" }, s); lab.textContent = D.trackHe[t];
+    const med = D.medianByTrack[t];
+    el("line", { x1: X(med), x2: X(med), y1: y - 26, y2: y + 26, stroke: "var(--ink)", "stroke-width": 1.5 }, s);
+    const mt = el("text", { x: X(med) + 4, y: y + 34 }, s); mt.textContent = RTL(`חציון ${LTR(fmt(med))}`); mt.style.fontSize = "11px";
+    const es = D.entries.filter(e => e.track === t).sort((a, b) => a.score - b.score);
+    const seen = {};
+    es.forEach(e => { const k = e.score; const n = (seen[k] = (seen[k] || 0) + 1) - 1;
+      const cy = y + (n % 2 ? 1 : -1) * Math.ceil(n / 2) * 9;
+      const win = e.rank === 1;
+      const c = el("circle", { cx: X(e.score), cy, r: win ? 6.5 : 5 }, s);
+      if (t === "systematic") { c.style.fill = win ? "var(--crimson)" : "var(--ink)"; }
+      else { c.style.fill = win ? "var(--crimson)" : "var(--bg)"; c.style.stroke = win ? "var(--crimson)" : "var(--ink)"; c.setAttribute("stroke-width", 1.5); }
+      hover(c, `<b>${e.name || "הגשה " + e.id}</b><br>ציון ${fmt(e.score)} · מקום ${e.rank} במסלול ${D.trackHe[t]}${e.seatSum !== 120 ? `<br>סכום הניחוש: ${fmt(e.seatSum)} מנדטים` : ""}`);
+      if (win) { const wt = el("text", { x: X(e.score), y: cy - 12, "text-anchor": "middle", class: "lbl-ink" }, s); wt.textContent = "מקום 1"; wt.style.fontSize = "11px"; }
+    });
+  }
+  const outlier = D.entries.reduce((a, b) => (a.score > b.score ? a : b));
+  const ot = el("text", { x: X(outlier.score) - 8, y: rows[outlier.track] - 10, "text-anchor": "end" }, s);
+  ot.textContent = RTL("כולל טעות הקלדה: 68 מנדטים למילואימניקים"); ot.style.fontSize = "11px";
+  document.getElementById("strip-note").textContent =
+    `עיגול מלא — מסלול שיטתי; עיגול ריק — מסלול קהילתי; אדום — מקום ראשון. ההגשות השיטתיות קיבלו ציון טוב יותר: חציון ${fmt(D.medianByTrack.systematic)} לעומת ${fmt(D.medianByTrack.community)}.`;
+})();
+
+// exit-poll comparison table
+(function () {
+  const bestSeat = D.entries.reduce((a, b) => (a.score <= b.score ? a : b));
+  const bestBloc = D.entries.reduce((a, b) => (a.blocScore <= b.blocScore ? a : b));
+  const rows = D.exits.map(e => ({ name: e.name, score: e.score, bloc: e.blocScore, blocs: `${fmt(e.coal)} / ${fmt(e.opp)} / ${fmt(e.arab)}`, b1: e.beaten, b2: e.beatenBlocs, student: false }));
+  rows.push({ name: "הסטודנט הטוב ביותר", score: bestSeat.score, bloc: bestBloc.blocScore, blocs: "—", b1: "", b2: "", student: true });
+  const mx = Math.max(...rows.map(r => Math.max(r.score, r.bloc)));
+  const bar = v => `<div class="bar"><i style="width:${Math.round(110 * v / mx)}px"></i><span class="num">${fmt(v)}</span></div>`;
+  document.getElementById("cmp").innerHTML = `<thead><tr><th>מקור</th><th>ציון מנדטים</th><th>הגשות שעקפו אותו</th><th>גושים (נתניהו / אופוזיציה / ערביות)</th><th>ציון גושים</th><th>הגשות שעקפו אותו</th></tr></thead>
+  <tbody><tr><td>התוצאה בפועל</td><td>—</td><td></td><td class="num"><b>53 / 48 / 19</b></td><td>—</td><td></td></tr>${
+    rows.map(r => `<tr class="${r.student ? "student" : ""}"><td>${r.name}</td><td class="barcell">${bar(r.score)}</td><td class="num">${r.b1}</td>
+      <td class="num">${r.blocs}</td><td class="barcell">${bar(r.bloc)}</td><td class="num">${r.b2}</td></tr>`).join("")}</tbody>`;
+})();
+
+// bloc strip
+(function () {
+  const W = 960, H = 300, L = 150, Rr = 24, x0 = 5, x1 = 70;
+  const X = v => L + (W - L - Rr) * (v - x0) / (x1 - x0);
+  const s = svgBox(document.getElementById("blocstrip"), W, H);
+  for (let v = 10; v <= 70; v += 10) { el("line", { x1: X(v), x2: X(v), y1: 10, y2: H - 30, class: "grid" }, s);
+    const t = el("text", { x: X(v), y: H - 10, "text-anchor": "middle" }, s); t.textContent = v; }
+  const B = [["coalition", "coal"], ["opposition", "opp"], ["arab", "arab"]];
+  B.forEach(([b, k], i) => {
+    const y = 55 + i * 82;
+    const lab = el("text", { x: L - 14, y: y - 2, "text-anchor": "end", class: "lbl-ink" }, s); lab.textContent = BLOC_HE[b];
+    const lab2 = el("text", { x: L - 14, y: y + 15, "text-anchor": "end" }, s); lab2.textContent = RTL(`בפועל ${LTR(D.blocsOfficial[b])}`);
+    const seen = {};
+    D.entries.slice().sort((a, c) => a[k] - c[k]).forEach(e => { const v = e[k]; const n = (seen[v] = (seen[v] || 0) + 1) - 1;
+      const cy = y + (n % 2 ? 1 : -1) * Math.ceil(n / 2) * 6.5;
+      if (v > x1) return;
+      const c = el("circle", { cx: X(v), cy, r: 3.6 }, s); c.style.fill = `var(${BLOC_VAR[b]})`; c.style.stroke = "var(--bg)";
+      hover(c, `<b>${e.name || "הגשה " + e.id}</b><br>${BLOC_HE[b]}: ${fmt(v)}`); });
+    D.exits.forEach((x, j) => { const d = el("path", { d: `M${X(x[k])},${y - 34} l5,7 l-5,7 l-5,-7 z` }, s);
+      d.style.fill = "var(--muted)"; hover(d, `<b>${x.name}</b> (מדגם 22:00)<br>${BLOC_HE[b]}: ${fmt(x[k])}`); });
+    el("line", { x1: X(D.blocsOfficial[b]), x2: X(D.blocsOfficial[b]), y1: y - 38, y2: y + 30, stroke: "var(--ink)", "stroke-width": 3 }, s);
+  });
+  const lg = el("text", { x: L, y: H - 10 + 0, "text-anchor": "start" }, s); lg.textContent = "";
+  const ok = D.blocMedian;
+  document.getElementById("bloc-take").innerHTML = [
+    ["את גוש נתניהו פגענו", `חציון הניחושים: ${fmt(ok.coalition)} — בדיוק התוצאה. כל חמשת סקרי המדגם החטיאו אותו (${LTR(D.exits.map(e => fmt(e.coal)).join(", "))}).`],
+    ["החטאנו את הקול הערבי", `האופוזיציה הוערכה ביתר (חציון ${fmt(ok.opposition)} מול 48) כמעט בדיוק בשיעור שבו הרשימות הערביות הוערכו בחסר (${fmt(ok.arab)} מול 19).`],
+    ["תחזית הגושים הטובה ביותר", `ציון ${fmt(Math.min(...D.entries.map(e => e.blocScore)))}: שווה לסקר המדגם הטוב ביותר (i24NEWS) וטוב מארבעת האחרים.`],
+  ].map(([b, p]) => `<div><b>${b}</b><p>${p}</p></div>`).join("") +
+  `<p class="note" style="grid-column:1/-1;margin:0">נקודות: הגשות. מעוינים אפורים: סקרי המדגם של 22:00. קו שחור: התוצאה.</p>`;
+})();
+
+// bias bars
+(function () {
+  const rows = D.perParty.filter(p => p.official > 0 || Math.abs(p.bias) > 0.5).sort((a, b) => a.bias - b.bias);
+  const W = 960, rh = 26, H = rows.length * rh + 40, labW = 130, mid = 470, sc = 70;
+  const s = svgBox(document.getElementById("bias"), W, H);
+  for (let v = -6; v <= 4; v += 2) { el("line", { x1: mid + v * sc, x2: mid + v * sc, y1: 0, y2: H - 30, class: "grid" }, s);
+    const t = el("text", { x: mid + v * sc, y: H - 10, "text-anchor": "middle" }, s); t.textContent = (v > 0 ? "+" : "") + v; }
+  rows.forEach((p, i) => { const y = 6 + i * rh, v = p.bias, w = Math.abs(v) * sc;
+    const r = el("rect", { x: v < 0 ? mid - w : mid, y, width: Math.max(w, 1), height: rh - 9, rx: 2 }, s);
+    r.style.fill = v < 0 ? "var(--under)" : "var(--over)";
+    const lab = el("text", { x: W - 8, y: y + 13, "text-anchor": "end", class: "lbl-ink" }, s); lab.textContent = p.he;
+    const vt = el("text", { x: v < 0 ? mid - w - 6 : mid + w + 6, y: y + 13, "text-anchor": v < 0 ? "end" : "start" }, s);
+    vt.textContent = RTL(`${LTR((v > 0 ? "+" : "−") + Math.abs(v).toFixed(1))} · בפועל ${LTR(fmt(p.official))}`);
+    hover(r, `<b>${p.he}</b><br>ממוצע הניחושים ${fmt(p.mean)} · בפועל ${fmt(p.official)}<br>${Math.round(p.exact * 100)}% ניחשו בדיוק`); });
+  el("line", { x1: mid, x2: mid, y1: 0, y2: H - 30, stroke: "var(--ink)", "stroke-width": 1 }, s);
+  const likud = D.perParty.find(p => p.he === "הליכוד");
+  const gl = document.getElementById("g-likud"); gl.dir = "ltr"; gl.textContent = likud.bias.toFixed(1).replace("-", "−");
+  document.getElementById("miss-take").innerHTML = [
+    ["הליכוד", `ההחטאה הגדולה: 32 מתוך 34 הגשות העריכו אותו בחסר (ממוצע ${fmt(likud.mean)} מול 27). איש לא ניחש בדיוק.`],
+    ['רע"ם והמשותפת', "כל ההגשות העריכו את רע\"ם בחסר (הניחוש הגבוה ביותר 6, בפועל 8), ו-33 מתוך 34 את הרשימה המשותפת."],
+    ["חוכמת ההמונים לא הספיקה", `חציון כל הניחושים היה מקבל ציון ${fmt(D.crowd.all_median)}, והממוצע ${fmt(D.crowd.all_mean)} — פחות טוב מהזוכים (${fmt(best)}).`],
+  ].map(([b, p]) => `<div><b>${b}</b><p>${p}</p></div>`).join("") +
+  `<p class="note" style="grid-column:1/-1;margin:0">ההערכה ביתר של המילואימניקים (+3.1) נובעת ברובה (+2.0) מהגשה אחת עם טעות הקלדה של 68 מנדטים.</p>`;
+})();
+</script>
+</body>
+</html>
